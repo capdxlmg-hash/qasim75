@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1220"><title>Qasim75</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#0b1220;--card:#131c2e;--line:#22304a;--tx:#e8edf6;--mu:#8a98b3;--gold:#f5c451;--ok:#35d49a;--bad:#ff5d6c;--blue:#5aa9ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root{--bg:#f3f5f9;--card:#fff;--line:#dbe1ec;--tx:#101828;--mu:#5b6880;--gold:#a97a06;--ok:#0f9d6b;--bad:#d92d3f;--blue:#1f6fd1}}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+header b{font-size:18px;letter-spacing:.3px;color:var(--gold)}header{gap:6px;flex-wrap:wrap}#lp{color:var(--gold);font-weight:700}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px;color:var(--mu)}
+main{max-width:640px;margin:0 auto;padding:14px 14px 96px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:10px 2px;font:inherit;font-size:12px}
+nav button.on{color:var(--gold);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h3{margin:0 0 10px;font-size:16px}
+.big{font-size:38px;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.mu{color:var(--mu);font-size:13px}.ok{color:var(--ok)}.bad{color:var(--bad)}.gold{color:var(--gold)}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:4px 0}
+.badge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid currentColor}
+.btn{width:100%;padding:13px;border-radius:11px;border:0;background:var(--gold);color:#1a1300;font:inherit;font-weight:700;margin-top:8px}
+.btn.s{background:none;border:1px solid var(--line);color:var(--tx)}
+.btn.d{background:none;border:1px solid var(--bad);color:var(--bad);width:auto;padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.35}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit;margin:3px 0 8px}
+label.f{display:block;font-size:13px;color:var(--mu)}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.ck input{width:22px;height:22px;margin:0;flex:none}
+.ck.lk{opacity:.4}
+.seg{display:flex;gap:8px;margin-bottom:8px}.seg button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--tx);font:inherit;font-weight:700}
+.seg .b.on{background:var(--ok);color:#04150e;border-color:var(--ok)}.seg .s.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.alert{border-radius:12px;padding:12px;margin-bottom:12px;font-weight:600;border:1px solid}
+.al-g{color:var(--gold);background:rgba(245,196,81,.1)}.al-r{color:var(--bad);background:rgba(255,93,108,.1)}.al-o{color:var(--ok);background:rgba(53,212,154,.1)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mb{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+.md{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;max-width:420px;width:100%;max-height:90%;overflow:auto}
+.em{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.em label{border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:13px}
+.em input{display:none}.em label:has(input:checked){background:var(--gold);color:#1a1300;border-color:var(--gold)}
+</style></head><body>
+<header><b>Qasim75</b><span class="chip" id="lp">Price…</span><span class="chip" id="hb"></span></header>
+<main id="v"></main><div id="m"></div>
+<nav id="nv"></nav>
+<script>
+const $=s=>document.querySelector(s),PIP=.1,p2=n=>String(n).padStart(2,"0"),r1=n=>Math.round(n*10)/10,f2=n=>(Math.round(n*100)/100).toFixed(2);
+const dk=d=>{d=new Date(d);return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())};
+let S={start:10,trades:[]};try{const x=JSON.parse(localStorage.getItem("gd1"));if(x&&x.trades)S=x}catch(e){}
+const sv=q=>{if(!q)S.u=Date.now();try{localStorage.setItem("gd1",JSON.stringify(S))}catch(e){}if(!q&&window.Cloud)Cloud.push(S)};
+window.getLocal=()=>S;window.setRemote=d=>{if(!d||!d.trades||(d.u||0)<=(S.u||0))return;S=d;sv(1);hdr();const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&!$("#m").innerHTML)R()};
+let LU=null;window.cloudUI=()=>{const m=$("#cmsg");if(m)m.textContent=(window.Cloud&&Cloud.msg)||"";if(tab=="set"&&LU!==Cloud.user){LU=Cloud.user;R()}};
+const CL=()=>S.trades.filter(t=>t.st=="closed"),bal=()=>S.start+CL().reduce((a,t)=>a+t.pl,0),cap=()=>bal()<100?0.2:0.5;
+const OT=()=>S.trades.find(t=>t.st=="open"),tdy=()=>S.trades.filter(t=>dk(t.ts)==dk(Date.now())).length;
+const hd=ms=>{const m=Math.max(0,Math.round(ms/6e4));return m>=60?Math.floor(m/60)+"h "+p2(m%60)+"m":m+"m"},tm=t=>new Date(t).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),tl=t=>{const d=new Date(t);return dk(d)+"T"+p2(d.getHours())+":"+p2(d.getMinutes())},pc=x=>x>=70?"var(--ok)":x>=50?"#ff9f43":x>=30?"var(--gold)":"var(--mu)";
+const fp=(t,x)=>(t.dir=="buy"?x-t.e:t.e-x)/PIP;
+let LP=null,LT=0,LOK=false,LS="";let tab="home",EARLY=false,SE=null,D={dir:"buy",c:[0,0,0,0,0,0],zone:"FVG",entry:"",sl:"",tp:"",lot:"0.2",why:"",cd:0,auto:1};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* live price */
+async function getP(){const src=[["gold-api",async()=>(await(await fetch("https://api.gold-api.com/price/XAU")).json()).price],["PAXG",async()=>(await(await fetch("https://api.binance.com/api/v3/ticker/price?symbol=PAXGUSDT")).json()).price]];
+ for(const[n,f]of src){try{const v=+await f();if(v>500){LP=Math.round(v*100)/100;LT=Date.now();LS=n;break}}catch(e){}}
+ LOK=!!LP&&Date.now()-LT<3e4;onP()}
+function af(){if(!D.auto||!LP)return;const k=D.dir=="buy"?1:-1;D.entry=LP.toFixed(2);D.sl=(LP-k*4).toFixed(2);D.tp=(LP+k*8).toFixed(2);["entry","sl","tp"].forEach(i=>{const e=$("#d_"+i);if(e)e.value=D[i]})}
+function onP(){$("#lp").textContent=LOK?"XAU "+LP.toFixed(2):"Price offline";if(!LOK)return;af();if(tab=="setup")upd();if(OT()){setPx(LP);if(tab=="trade"&&!$("#m").innerHTML)R()}}
+/* sessions */
+const SES=[{n:"Asian (Tokyo)",tz:"Asia/Tokyo",o:9,c:18,col:"#5aa9ff"},{n:"London",tz:"Europe/London",o:8,c:17,col:"#f5c451"},{n:"New York",tz:"America/New_York",o:8,c:17,col:"#35d49a"}];
+const FM={},G=9e5;
+const lt=(tz,d)=>{const f=FM[tz]||(FM[tz]=new Intl.DateTimeFormat("en-US",{timeZone:tz,weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}));const o={};f.formatToParts(d).forEach(x=>o[x.type]=x.value);return{wd:o.weekday,m:(+o.hour%24)*60+ +o.minute}};
+const isO=(s,d)=>{const x=lt(s.tz,d);return x.wd!="Sat"&&x.wd!="Sun"&&x.m>=s.o*60&&x.m<s.c*60};
+const OV=d=>isO(SES[1],d)&&isO(SES[2],d);
+const fnd=(fn,t,dir)=>{const c=fn(new Date(t));let b=Math.floor(t/G)*G;for(let i=0;i<500;i++){b+=dir*G;if(fn(new Date(b))!=c)return dir>0?b:b+G}return null};
+const edges=(fn,n)=>{const o=fn(new Date(n));if(o)return{o,s:fnd(fn,n,-1),e:fnd(fn,n,1)};const s=fnd(fn,n,1);return{o,s,e:s&&fnd(fn,s,1)}};
+const lc=t=>t?new Date(t).toLocaleString([],{weekday:"short",hour:"2-digit",minute:"2-digit"}):"–";
+const cdn=ms=>{ms=Math.max(0,Math.floor(ms/1e3));const d=Math.floor(ms/86400),h=Math.floor(ms%86400/3600),m=Math.floor(ms%3600/60),s=ms%60;return(d?d+"d ":"")+p2(h)+":"+p2(m)+":"+p2(s)};
+function sess(){const n=Date.now();if(!SE||n-SE.ts>20000||SE.d.some(x=>x.t&&n>=x.t))SE={ts:n,d:[...SES.map(s=>({...s,...edges(d=>isO(s,d),n)})),{n:"London × New York overlap",col:"#ff9f43",ov:1,...edges(OV,n)}].map(x=>({...x,t:x.o?x.e:x.s}))};return SE.d}
+function vHome(){const n=Date.now(),now=new Date();
+ const cards=sess().map(x=>`<div class="card" style="border-left:4px solid ${x.col}"><div class="row"><b>${x.n}</b><span class="badge ${x.o?"ok":"mu"}">${x.o?"OPEN":"CLOSED"}</span></div>${x.ov?"":`<div class="mu">Local time there: ${now.toLocaleTimeString("en-GB",{timeZone:x.tz})}</div>`}<div class="mu">Start ${lc(x.o?x.s:x.t)} · End ${lc(x.o?x.e:x.e)} (your time)</div><div style="font-variant-numeric:tabular-nums;margin-top:4px">${x.o?"Closes in":"Opens in"} <b class="gold">${x.t?cdn(x.t-n):"–"}</b></div>${x.ov?`<div class="mu">Best liquidity for gold. Weekdays only.</div>`:""}</div>`).join("");
+ const k=tdy();
+ return `<div class="card"><div class="mu">Your time</div><div class="big">${now.toLocaleTimeString("en-GB")}</div><div class="mu">${now.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})}</div></div>${cards}
+ <div class="card"><h3>Today</h3><div class="row"><span>Trades</span><b class="${k>=4?"bad":""}">${k} / 4</b></div><div class="bar"><i style="width:${Math.min(100,k*25)}%;background:${k>=4?"var(--bad)":"var(--gold)"}"></i></div><div class="row"><span>Max lot now</span><b>${cap()}</b></div></div>
+ <div class="card"><h3>My rules</h3><div class="mu">1H bias, then 15m. Wait for CHoCH/BOS or retrace into FVG/OB. Enter on 5m/1m only after a confirmation candle. Max risk 40 pips. Max 4 trades a day. Half off at 1:1. BE only after 100 pips. Hold for TP.</div></div>`}
+/* setup */
+const L=["1H bias is clear and matches my direction","15m bias agrees with the 1H","CHoCH / BOS done, or price is retracing","Price is at my A+ zone","Entry chart is 5m or 1m","Confirmation candle closed: strong candle or long wick"];
+function chk(){const e=+D.entry,s=+D.sl,t=+D.tp,l=+D.lot,B=D.dir=="buy",R=[],F=[],all=D.c.every(Boolean);
+ const add=(ok,tx,msg)=>{R.push([ok,tx]);if(!ok)F.push(msg||tx)};
+ add(all,"All 6 checklist steps done","Is everything done? Why are you entering? Finish the full checklist first.");
+ add(!OT(),"No other trade open","You already have an open trade. Finish it first.");
+ add(tdy()<4,`Trades today ${tdy()}/4`,"Daily limit reached (4/4). No more trades today, no matter how good it looks.");
+ if(D.auto)add(LOK,"Live price connected","Live price is not connected. Turn Auto off and type the price.");const okp=e>0&&s>0&&(B?s<e:s>e);add(okp,"Entry and SL valid","Enter a valid entry and SL ("+(B?"SL below entry":"SL above entry")+").");
+ const rk=okp?Math.abs(e-s)/PIP:0;if(okp)add(rk<=40,`Risk ${r1(rk)} pips (max 40)`,"Don’t take this trade, the risk is too high. Risk is "+r1(rk)+" pips, max is 40.");
+ const okt=t>0&&(B?t>e:t<e);add(okt,"TP valid","Set a valid TP ("+(B?"above":"below")+" entry). You must hold for it.");
+ add(l>0&&l<=cap(),`Lot ${D.lot||"–"} (max ${cap()})`,"Max lot is "+cap()+" until your balance reaches $100.");
+ add(D.why.trim().length>=5,"Reason written","Write why you are entering.");
+ const w=D.cd?Math.max(0,15-Math.floor((Date.now()-D.cd)/1e3)):15;if(all)add(w==0,w?`Cool-down ${w}s`:"Cool-down done","Wait "+w+" more seconds. Is the confirmation really there?");
+ return{R,F,ok:!F.length,rk,rw:okt&&okp?Math.abs(t-e)/PIP:0}}
+function chkHtml(){const c=chk(),n=Date.now(),op=SES.some((s,i)=>i&&isO(s,new Date(n)));
+ return c.R.map(r=>`<div class="row"><span>${r[1]}</span><b class="${r[0]?"ok":"bad"}">${r[0]?"✓":"✗"}</b></div>`).join("")+(c.rk?`<div class="row"><span class="mu">Risk / Reward</span><b>${r1(c.rk)} / ${r1(c.rw)} pips${c.rw&&c.rk?" (1:"+r1(c.rw/c.rk)+")":""}</b></div>`:"")+(op?"":`<div class="mu gold">Outside London / New York. Gold is usually weaker now.</div>`)}
+function upd(){const e=$("#chk");if(e)e.innerHTML=chkHtml()}
+function vSetup(){const o=OT();af();
+ return `${o?`<div class="alert al-g">A trade is already open. Manage it in the Trade tab.</div>`:""}<div class="card"><h3>1. Checklist</h3><div class="seg"><button class="b ${D.dir=="buy"?"on":""}" onclick="D.dir='buy';R()">BUY</button><button class="s ${D.dir=="sell"?"on":""}" onclick="D.dir='sell';R()">SELL</button></div>
+ ${L.map((x,i)=>{const lk=i&&!D.c[i-1];return `<label class="ck ${lk?"lk":""}"><input type="checkbox" ${D.c[i]?"checked":""} ${lk?"disabled":""} onchange="tg(${i},this.checked)"><span>${x}</span></label>`}).join("")}
+ <label class="f" style="margin-top:8px">Zone type<select onchange="D.zone=this.value"><option ${D.zone=="FVG"?"selected":""}>FVG</option><option ${D.zone=="Order Block"?"selected":""}>Order Block</option><option ${D.zone=="Other block"?"selected":""}>Other block</option></select></label></div>
+ <div class="card"><h3>2. Trade plan</h3><label class="ck" style="border:0"><input type="checkbox" ${D.auto?"checked":""} onchange="D.auto=this.checked;R()"><span>Auto: live price, SL 40 pips, TP 1:2 (80 pips)</span></label><div class="mu">Gold: 1 pip = 0.10 price move. Live source: ${LS||"none"}</div>
+ <div class="g2"><label class="f">Entry<input type="number" inputmode="decimal" step="any" value="${D.entry}" id="d_entry" oninput="D.entry=this.value;D.auto=0;upd()"></label><label class="f">Lot<input type="number" inputmode="decimal" step="any" value="${D.lot}" oninput="D.lot=this.value;upd()"></label><label class="f">Stop loss<input type="number" inputmode="decimal" step="any" value="${D.sl}" id="d_sl" oninput="D.sl=this.value;D.auto=0;upd()"></label><label class="f">Take profit<input type="number" inputmode="decimal" step="any" value="${D.tp}" id="d_tp" oninput="D.tp=this.value;D.auto=0;upd()"></label></div>
+ <label class="f">Why am I entering?<textarea rows="2" oninput="D.why=this.value;upd()">${D.why}</textarea></label></div>
+ <div class="card"><h3>3. Gate</h3><div id="chk">${chkHtml()}</div><button class="btn" onclick="go()">Enter trade</button></div>`}
+function tg(i,v){D.c[i]=v?1:0;if(!v)for(let j=i+1;j<6;j++)D.c[j]=0;D.cd=D.c.every(Boolean)?(D.cd||Date.now()):0;R()}
+function modal(h){$("#m").innerHTML=`<div class="mb"><div class="md">${h}</div></div>`}
+const cm=()=>$("#m").innerHTML="";
+function go(){const c=chk();if(!c.ok){modal(`<h3 class="bad">Stop.</h3>${c.F.map(x=>`<p>• ${x}</p>`).join("")}<button class="btn" onclick="cm()">OK, I will wait</button>`);return}
+ const e=+D.entry;S.trades.push({id:Date.now(),ts:Date.now(),dir:D.dir,e,s:+D.sl,t:+D.tp,l:+D.lot,risk:c.rk,zone:D.zone,why:D.why,st:"open",px:e,pk:0,pbf:null,un:false,half:false,be:false});
+ sv();D={dir:"buy",c:[0,0,0,0,0,0],zone:"FVG",entry:"",sl:"",tp:"",lot:"0.2",why:"",cd:0,auto:1};tab="trade";R()}
+/* active trade */
+function vTrade(){const t=OT();if(!t)return `<div class="card"><h3>No open trade</h3><div class="mu">Complete the Setup gate to open one.</div></div>`;
+ const B=t.dir=="buy",fav=fp(t,t.px),rw=Math.abs(t.t-t.e)/PIP,hitTP=B?t.px>=t.t:t.px<=t.t,hitSL=B?t.px<=t.s:t.px>=t.s;
+ const lvl=t.pbf!=null?t.e+(B?1:-1)*t.pbf*PIP:null,canTr=t.un&&lvl!=null&&(B?lvl>t.s:lvl<t.s),canBE=t.pk>=100&&!t.be;
+ let al="";
+ if(hitTP)al=`<div class="alert al-o">TP reached. Close and journal it.</div>`;else if(hitSL)al=`<div class="alert al-r">Stop loss hit. Close it and journal.</div>`;
+ else{if(fav>=t.risk&&!t.half)al+=`<div class="alert al-g">Bro, make the trade risk-free. Close half the lot now.<button class="btn" onclick="hf()">I closed half the lot</button></div>`;
+ if(fav>0)al+=`<div class="alert al-g">Hold for TP. ${r1(rw-fav)} pips to go. Do not close early.</div>`}
+ return `${al}<div class="card"><div class="row"><b class="${B?"ok":"bad"}">${B?"BUY":"SELL"} ${t.l} lot</b><span class="mu">${t.zone}</span></div>
+ <div class="row"><span>Entry</span><b>${t.e}</b></div><div class="row"><span>Stop loss${t.be?" (BE)":""}</span><b class="bad">${t.s}</b></div><div class="row"><span>Take profit</span><b class="ok">${t.t}</b></div><div class="row"><span>Initial risk</span><b>${r1(t.risk)} pips</b></div>
+ <h3 style="margin-top:10px">Now: <span class="${fav>=0?"ok":"bad"}">${r1(fav)} pips</span></h3><div class="bar"><i style="width:${fav>=0?Math.min(100,fav/rw*100):Math.min(100,-fav/t.risk*100)}%;background:${fav<0?"var(--bad)":pc(fav)}"></i></div><div style="color:${pc(t.pk)};font-weight:700">Best so far ${r1(t.pk)} pips</div><div class="mu">TP ${r1(rw)} pips · SL ${r1(t.risk)} pips · Open ${hd(Date.now()-t.ts)}</div></div>
+ ${LOK?`<div class="card"><div class="row"><span>Live gold price</span><b class="gold">${t.px}</b></div></div>`:`<div class="card"><div class="alert al-r">Live price offline. Type the price.</div><label class="f">Current price<input id="px" type="number" inputmode="decimal" step="any" value="${t.px}"></label><button class="btn s" onclick="spx()">Update price</button></div>`}
+ <div class="card"><h3>Stop loss moves</h3>
+ <button class="btn s" ${canBE?"":"disabled"} onclick="mv('be')">Move SL to break even</button><div class="mu">${t.be?"Done.":canBE?"Unlocked. Price moved 100+ pips.":"Locked until price moves 100 pips (best "+r1(t.pk)+")."}</div>
+ <button class="btn s" ${canTr?"":"disabled"} onclick="mv('tr')">Trail SL to ${lvl!=null?r1(lvl*100)/100:"pullback"}</button><div class="mu">${canTr?"Unlocked: price pulled back and is rising again.":"Unlocks after +50 pips, a ~20 pip pullback, then price rising again."}</div></div>
+ <button class="btn" onclick="cl()">Close trade</button>`}
+function spx(){setPx(+$("#px").value);R()}
+function setPx(v){const t=OT();if(!t||!v)return;t.px=v;const f=fp(t,v);
+ if(t.pbf==null){if(f>t.pk)t.pk=f;else if(t.pk>=50&&t.pk-f>=15)t.pbf=f}else{if(!t.un&&f<t.pbf)t.pbf=f;if(!t.un&&f-t.pbf>=10)t.un=true;if(f>t.pk)t.pk=f}
+ sv(1)}
+function hf(){OT().half=true;sv();R()}
+function mv(k){const t=OT(),B=t.dir=="buy";if(k=="be"&&t.pk>=100){t.s=t.e;t.be=true}else if(k=="tr"&&t.un){t.s=r1((t.e+(B?1:-1)*t.pbf*PIP)*100)/100}sv();modal(`<h3>Now move the SL on your broker to ${t.s}.</h3><button class="btn" onclick="cm();R()">Done</button>`)}
+function cl(){const t=OT(),B=t.dir=="buy",near=(a,b)=>Math.abs(a-b)/PIP<=3,tp=B?t.px>=t.t:t.px<=t.t,sl=B?t.px<=t.s:t.px>=t.s;
+ if(tp||sl||near(t.px,t.t)||near(t.px,t.s)){fm();return}
+ modal(`<h3 class="gold">Closing early?</h3><p>TP is ${r1(Math.abs(t.t-t.px)/PIP)} pips away. Is your setup really invalid? If not, hold.</p><button class="btn" onclick="cm()">Keep holding</button><button class="btn s" onclick="EARLY=true;fm()">Close anyway (counts as a mistake)</button>`)}
+const EM=["Calm","Confident","Fear","Greed","FOMO","Revenge","Bored","Impatient"];
+function fm(){const t=OT();modal(`<h3>Close and journal</h3><label class="f">Exit price<input id="xp" type="number" inputmode="decimal" step="any" value="${t.px}"></label><label class="f">Entry time<input id="et" type="datetime-local" value="${tl(t.ts)}"></label><label class="f">Exit time<input id="ot" type="datetime-local" value="${tl(Date.now())}"></label><label class="f">Profit / loss in $ (minus for a loss)<input id="pl" type="number" inputmode="decimal" step="any"></label><div class="mu">Emotions</div><div class="em">${EM.map(x=>`<label><input type="checkbox" value="${x}">${x}</label>`).join("")}</div><label class="f">Did I follow all my rules?<select id="fr"><option value="1">Yes</option><option value="0">No</option></select></label><label class="f">Notes / lesson<textarea id="nt" rows="3"></textarea></label><button class="btn" onclick="fin()">Save and close trade</button><button class="btn s" onclick="cm()">Cancel</button>`)}
+function fin(){const t=OT(),x=+$("#xp").value,pl=parseFloat($("#pl").value);if(!x||isNaN(pl)){alert("Enter the exit price and the profit or loss.");return}const et=new Date($("#et").value).getTime(),ot=new Date($("#ot").value).getTime();if(!et||!ot||ot<et){alert("Check the times. Exit must be after entry.");return}
+ const near=(a,b)=>Math.abs(a-b)/PIP<=3;Object.assign(t,{st:"closed",xp:x,pl,pips:r1(fp(t,x)),ts:et,ct:ot,hold:ot-et,em:[...document.querySelectorAll(".em input:checked")].map(i=>i.value),fr:$("#fr").value=="1",nt:$("#nt").value,early:EARLY&&!near(x,t.t)&&!near(x,t.s)});EARLY=false;sv();cm();tab="journal";R()}
+/* journal */
+function vJ(){const C=CL().sort((a,b)=>b.ct-a.ct);if(!C.length)return `<div class="card"><h3>Journal is empty</h3><div class="mu">Closed trades appear here.</div></div>`;
+ return C.map(t=>`<div class="card"><div class="row"><b>${t.dir=="buy"?"BUY":"SELL"} ${t.l} · ${new Date(t.ts).toLocaleDateString([],{day:"numeric",month:"short"})}</b><b class="${t.pl>=0?"ok":"bad"}">${t.pl>=0?"+":""}${f2(t.pl)}$ · ${t.pips} pips</b></div><div class="mu">${t.e} → ${t.xp} · ${t.zone}</div><div class="mu">In ${tm(t.ts)} → Out ${tm(t.ct)} · Held <b>${hd(t.hold!=null?t.hold:t.ct-t.ts)}</b></div>${t.em.length?`<div class="mu">Felt: ${t.em.join(", ")}</div>`:""}<div class="mu ${t.fr&&!t.early?"ok":"bad"}">${t.early?"Closed early. ":""}${t.fr?"Rules followed":"Rules broken"}</div>${t.nt?`<p>${t.nt.replace(/</g,"&lt;")}</p>`:""}<button class="btn d" onclick="dt(${t.id})">Delete</button></div>`).join("")}
+function dt(id){modal(`<h3>Delete this trade?</h3><button class="btn d" onclick="S.trades=S.trades.filter(t=>t.id!=${id});sv();cm();R()">Yes, delete</button> <button class="btn s" onclick="cm()">Cancel</button>`)}
+/* stats */
+function vStats(){const C=CL(),d0=new Date();d0.setHours(0,0,0,0);const W=new Date(d0);W.setDate(W.getDate()-(W.getDay()+6)%7);const M=new Date(d0.getFullYear(),d0.getMonth(),1);
+ const per=(n,f)=>{const a=S.trades.filter(t=>t.ts>=+f),c=a.filter(t=>t.st=="closed"),pl=c.reduce((s,t)=>s+t.pl,0),pp=c.reduce((s,t)=>s+t.pips,0);return `<div class="card"><h3>${n}</h3><div class="row"><span>Trades</span><b>${a.length}</b></div><div class="row"><span>Profit / loss</span><b class="${pl>=0?"ok":"bad"}">${f2(pl)}$</b></div><div class="row"><span>Pips</span><b class="${pp>=0?"ok":"bad"}">${r1(pp)}</b></div></div>`};
+ const w=C.filter(t=>t.pl>0),ls=C.filter(t=>t.pl<0),gp=w.reduce((s,t)=>s+t.pl,0),gl=-ls.reduce((s,t)=>s+t.pl,0);
+ let eq=S.start;const pts=[S.start];C.sort((a,b)=>a.ct-b.ct).forEach(t=>pts.push(eq+=t.pl));const mn=Math.min(...pts),mx=Math.max(...pts),sp=mx-mn||1;
+ const svg=pts.length>1?`<svg viewBox="0 0 300 100" style="width:100%"><polyline fill="none" stroke="var(--gold)" stroke-width="2" points="${pts.map((v,i)=>(i/(pts.length-1)*296+2)+","+(94-(v-mn)/sp*88)).join(" ")}"/></svg>`:`<div class="mu">Needs at least one closed trade.</div>`;
+ const days=[...Array(7)].map((_,i)=>{const d=new Date(d0);d.setDate(d.getDate()-i);const n=S.trades.filter(t=>dk(t.ts)==dk(d)).length;return `<div class="row"><span>${d.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"})}</span><b class="${n>4?"bad":""}">${n} / 4</b></div>`}).join("");
+ const em={};C.forEach(t=>t.em.forEach(e=>{(em[e]=em[e]||[0,0]);em[e][0]++;em[e][1]+=t.pl}));
+ return per("Today",d0)+per("This week",W)+per("This month",M)+`<div class="card"><h3>All time</h3><div class="row"><span>Total P/L</span><b class="${bal()-S.start>=0?"ok":"bad"}">${f2(bal()-S.start)}$</b></div><div class="row"><span>Win rate</span><b>${C.length?Math.round(w.length/C.length*100):0}%</b></div><div class="row"><span>Profit factor</span><b>${gl?f2(gp/gl):"–"}</b></div><div class="row"><span>Avg win / loss</span><b>${w.length?f2(gp/w.length):"–"} / ${ls.length?f2(gl/ls.length):"–"}</b></div><div class="row"><span>Rules followed</span><b>${C.length?Math.round(C.filter(t=>t.fr&&!t.early).length/C.length*100):0}%</b></div><div class="row"><span>Avg hold time</span><b>${C.length?hd(C.reduce((s,t)=>s+(t.hold!=null?t.hold:t.ct-t.ts),0)/C.length):"–"}</b></div><div class="row"><span>Early closes</span><b class="bad">${C.filter(t=>t.early).length}</b></div></div>
+ <div class="card"><h3>Balance curve</h3>${svg}</div><div class="card"><h3>Trades per day</h3>${days}</div>
+ <div class="card"><h3>Emotions and results</h3>${Object.keys(em).length?Object.entries(em).map(([k,v])=>`<div class="row"><span>${k} (${v[0]})</span><b class="${v[1]>=0?"ok":"bad"}">${f2(v[1])}$</b></div>`).join(""):`<div class="mu">No data yet.</div>`}</div>`}
+function vSet(){return `<div class="card"><h3>Account</h3><label class="f">Starting balance ($)<input type="number" inputmode="decimal" step="any" value="${S.start}" oninput="S.start=+this.value||0;sv();hdr()"></label><div class="mu">Balance now: $${f2(bal())}. Max lot ${cap()} until $100.</div></div>
+ <div class="card"><h3>Locked rules</h3><div class="mu">Max risk 40 pips · Max 4 trades a day · 15 second cool-down before entry · BE only after 100 pips · 1 pip = 0.10 price. Data is saved on this device only.</div></div>
+ ${cloudCard()}<div class="card"><h3>Testing</h3><div class="mu">Enter fake trades, then wipe everything here.</div><button class="btn d" style="margin-top:8px" onclick="da()">Delete all data</button></div>`}
+function cloudCard(){const c=window.Cloud;let h;
+ if(!c||!c.on)h=`<div class="mu">Cloud sync is off. Add your Firebase keys in firebase-config.js.</div>`;
+ else if(c.user)h=`<div class="mu ok">Signed in: ${c.user}</div><div class="mu" id="cmsg">${c.msg||""}</div><button class="btn s" onclick="Cloud.out()">Sign out</button>`;
+ else h=`<label class="f">Email<input id="ce" type="email" autocomplete="email"></label><label class="f">Password (6+ characters)<input id="cp" type="password" autocomplete="current-password"></label><div class="mu bad" id="cmsg">${c.msg||""}</div><button class="btn" onclick="Cloud.in($('#ce').value,$('#cp').value)">Sign in</button><button class="btn s" onclick="Cloud.up($('#ce').value,$('#cp').value)">Create account</button>`;
+ return `<div class="card"><h3>Cloud sync</h3>${h}</div>`}
+function da(){modal(`<h3 class="bad">Delete everything?</h3><p>All trades and journal entries will be removed.</p><button class="btn d" onclick="S={start:10,trades:[]};sv();cm();tab='home';R()">Yes, delete all</button> <button class="btn s" onclick="cm()">Cancel</button>`)}
+/* shell */
+const TB=[["home","Sessions"],["setup","Setup"],["trade","Trade"],["journal","Journal"],["stats","Stats"],["set","Settings"]];
+const hdr=()=>$("#hb").textContent="$"+f2(bal())+" · lot ≤ "+cap();
+function R(){const f={home:vHome,setup:vSetup,trade:vTrade,journal:vJ,stats:vStats,set:vSet}[tab];$("#v").innerHTML=f();$("#nv").innerHTML=TB.map(x=>`<button class="${tab==x[0]?"on":""}" onclick="tab='${x[0]}';R();scrollTo(0,0)">${x[1]}</button>`).join("");hdr()}
+setInterval(()=>{if(tab=="home")$("#v").innerHTML=vHome();else if(tab=="setup")upd()},1000);
+R();getP();setInterval(getP,3000);
+</script></body></html>
