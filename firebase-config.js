@@ -1,5 +1,5 @@
-// Firebase console se apni keys yahan paste karo (guide 
-const firebaseConfig = {
+// Firebase console se apni keys yahan paste karo (guide  
+export const firebaseConfig = {
   apiKey: "AIzaSyAKH2yHVF7mDlccD3ynDmpPzg9KLaxMYmc",
   authDomain: "qasim75-47f94.firebaseapp.com",
   projectId: "qasim75-47f94",
