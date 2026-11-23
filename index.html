@@ -47,7 +47,7 @@ const dk=d=>{d=new Date(d);return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(
 let S={start:10,trades:[]};try{const x=JSON.parse(localStorage.getItem("gd1"));if(x&&x.trades)S=x}catch(e){}
 const sv=q=>{if(!q)S.u=Date.now();try{localStorage.setItem("gd1",JSON.stringify(S))}catch(e){}if(!q&&window.Cloud)Cloud.push(S)};
 window.getLocal=()=>S;window.setRemote=d=>{if(!d||!d.trades||(d.u||0)<=(S.u||0))return;S=d;sv(1);hdr();const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&!$("#m").innerHTML)R()};
-let LU=null;window.cloudUI=()=>{const m=$("#cmsg");if(m)m.textContent=(window.Cloud&&Cloud.msg)||"";if(tab=="set"&&LU!==Cloud.user){LU=Cloud.user;R()}};
+let LU=null;window.cloudUI=()=>{const m=$("#cmsg");if(m)m.textContent=(window.Cloud&&Cloud.msg)||"";const k=Cloud.on+"|"+Cloud.user;if(tab=="set"&&LU!==k){LU=k;R()}};
 const CL=()=>S.trades.filter(t=>t.st=="closed"),bal=()=>S.start+CL().reduce((a,t)=>a+t.pl,0),cap=()=>bal()<100?0.2:0.5;
 const OT=()=>S.trades.find(t=>t.st=="open"),tdy=()=>S.trades.filter(t=>dk(t.ts)==dk(Date.now())).length;
 const hd=ms=>{const m=Math.max(0,Math.round(ms/6e4));return m>=60?Math.floor(m/60)+"h "+p2(m%60)+"m":m+"m"},tm=t=>new Date(t).toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),tl=t=>{const d=new Date(t);return dk(d)+"T"+p2(d.getHours())+":"+p2(d.getMinutes())},pc=x=>x>=70?"var(--ok)":x>=50?"#ff9f43":x>=30?"var(--gold)":"var(--mu)";
@@ -167,4 +167,5 @@ const hdr=()=>$("#hb").textContent="$"+f2(bal())+" · lot ≤ "+cap();
 function R(){const f={home:vHome,setup:vSetup,trade:vTrade,journal:vJ,stats:vStats,set:vSet}[tab];$("#v").innerHTML=f();$("#nv").innerHTML=TB.map(x=>`<button class="${tab==x[0]?"on":""}" onclick="tab='${x[0]}';R();scrollTo(0,0)">${x[1]}</button>`).join("");hdr()}
 setInterval(()=>{if(tab=="home")$("#v").innerHTML=vHome();else if(tab=="setup")upd()},1000);
 R();getP();setInterval(getP,3000);
-</script></body></html>
+</script>
+<script type="module" src="sync.js"></script></body></html>
